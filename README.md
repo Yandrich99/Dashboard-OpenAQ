@@ -2,44 +2,57 @@
 
 ## Descripción
 
-Dashboard web para visualizar estaciones ambientales con mapa
-interactivo, estadísticas y gráficos.
+Este proyecto es un dashboard web interactivo desarrollado para visualizar información ambiental relacionada con la calidad del aire y el monitoreo de estaciones mediante tecnologías IoT. La interfaz permite observar métricas clave, identificar estaciones en un mapa mundial y analizar datos como PM2.5, PM10, CO y NO2.
 
-## Tecnologías
+## Objetivo
 
--   HTML5
--   CSS3
--   JavaScript
--   Bootstrap 5
--   Leaflet.js
--   Chart.js
+Mostrar una solución visual y moderna para la gestión de datos ambientales, facilitando la supervisión de estaciones y la interpretación rápida de indicadores clave de calidad del aire.
 
-## Estructura
+## Funcionalidades principales
 
-``` text
+- Panel de control con métricas resumidas
+- Mapa interactivo de estaciones ambientales
+- Información detallada de cada estación
+- Visualización de gráficos de indicadores ambientales
+- Diseño responsive y moderno
+- Interfaz intuitiva para usuarios administrativos
+
+## Tecnologías utilizadas
+
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap 5
+- Leaflet.js
+- Chart.js
+- Font Awesome
+
+## Estructura del proyecto
+
+```text
 Dashboard-OpenAQ/
 ├── openaq.html
 ├── styles.css
 └── README.md
 ```
 
-## Instalación
+## Instalación y uso
 
-``` bash
-git clone https://github.com/TU_USUARIO/Dashboard-OpenAQ.git
-cd Dashboard-OpenAQ
-```
+1. Clona o descarga este repositorio.
+2. Abre el archivo [openaq.html](openaq.html) en tu navegador.
+3. Si prefieres, puedes ejecutarlo con Live Server desde Visual Studio Code para una experiencia más cómoda.
 
-Abra `openaq.html` en su navegador o use Live Server en Visual Studio
-Code.
+> No requiere instalación adicional de dependencias, ya que los recursos se cargan desde CDN.
 
-## Funcionalidades
+## Capturas de referencia
 
--   Mapa interactivo
--   Tarjetas estadísticas
--   Tabla de estaciones
--   Gráficos
--   Diseño responsive
+El proyecto incluye:
+
+- una barra lateral con secciones del dashboard,
+- tarjetas de resumen,
+- un mapa mundial de estaciones,
+- un panel lateral con información de la estación seleccionada,
+- y gráficos para analizar el comportamiento de los datos ambientales.
 
 ## Autor
 
@@ -49,4 +62,4 @@ Universidad Técnica Estatal de Quevedo
 
 ## Licencia
 
-Proyecto con fines académicos.
+Proyecto desarrollado con fines académicos y de aprendizaje.
