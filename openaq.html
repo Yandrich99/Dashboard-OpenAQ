@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard OpenAQ - Gestión de Dispositivos IoT</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- ===================================== -->
+    <!-- SIDEBAR -->
+    <!-- ===================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-earth-americas"></i>
+
+            <h2>OpenAQ</h2>
+
+        </div>
+
+        <ul>
+
+            <li class="active">
+                <a href="#">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    Mapa Mundial
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fa-solid fa-microchip"></i>
+                    Sensores
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fa-solid fa-cloud"></i>
+                    Calidad del Aire
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Estadísticas
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fa-solid fa-table"></i>
+                    Reportes
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fa-solid fa-gear"></i>
+                    Configuración
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ===================================== -->
+    <!-- CONTENIDO -->
+    <!-- ===================================== -->
+
+    <main class="content">
+
+        <!-- Navbar -->
+
+        <header class="navbar-custom">
+
+            <div>
+
+                <h1>
+
+                    Dashboard de Gestión de Dispositivos IoT
+
+                </h1>
+
+                <p>
+
+                    Monitoreo Ambiental utilizando OpenAQ
+
+                </p>
+
+            </div>
+
+            <div class="right-navbar">
+
+                <div class="search-box">
+
+                    <i class="fa fa-search"></i>
+
+                    <input type="text"
+                        placeholder="Buscar ubicación...">
+
+                </div>
+
+                <button class="notification">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                    <span>3</span>
+
+                </button>
+
+                <div class="profile">
+
+                    <img src="https://i.pravatar.cc/60?img=12">
+
+                    <div>
+
+                        <h5>Administrador</h5>
+
+                        <small>Online</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ========================= -->
+        <!-- TARJETAS -->
+        <!-- ========================= -->
+
+        <section class="cards">
+
+            <div class="card-dashboard">
+
+                <div>
+
+                    <h5>Estaciones</h5>
+
+                    <h2 id="stations">
+
+                        25
+
+                    </h2>
+
+                </div>
+
+                <i class="fa-solid fa-tower-broadcast"></i>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <div>
+
+                    <h5>Países</h5>
+
+                    <h2>
+
+                        18
+
+                    </h2>
+
+                </div>
+
+                <i class="fa-solid fa-globe"></i>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <div>
+
+                    <h5>Sensores</h5>
+
+                    <h2>
+
+                        148
+
+                    </h2>
+
+                </div>
+
+                <i class="fa-solid fa-microchip"></i>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <div>
+
+                    <h5>Alertas</h5>
+
+                    <h2 class="danger">
+
+                        2
+
+                    </h2>
+
+                </div>
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+            </div>
+
+            <div class="card-dashboard">
+
+                <div>
+
+                    <h5>Promedio AQI</h5>
+
+                    <h2>
+
+                        54
+
+                    </h2>
+
+                </div>
+
+                <i class="fa-solid fa-wind"></i>
+
+            </div>
+
+        </section>
+        <!-- ===================================== -->
+        <!-- MAPA Y PANEL DE INFORMACIÓN -->
+        <!-- ===================================== -->
+
+        <section class="dashboard-grid">
+
+            <!-- MAPA -->
+
+            <div class="map-container">
+
+                <div class="section-title">
+
+                    <h2>
+
+                        <i class="fa-solid fa-map-location-dot"></i>
+
+                        Mapa Mundial de Estaciones Ambientales
+
+                    </h2>
+
+                    <span>
+
+                        Datos simulados preparados para OpenAQ
+
+                    </span>
+
+                </div>
+
+                <div id="map"></div>
+
+            </div>
+
+            <!-- PANEL DERECHO -->
+
+            <aside class="station-panel">
+
+                <h3>
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    Información de la Estación
+
+                </h3>
+
+                <hr>
+
+                <div class="station-card">
+
+                    <h4 id="stationName">
+
+                        Quito - Ecuador
+
+                    </h4>
+
+                    <p>
+
+                        <strong>Proveedor:</strong>
+
+                        OpenAQ
+
+                    </p>
+
+                    <p>
+
+                        <strong>Tipo:</strong>
+
+                        Estación Urbana
+
+                    </p>
+
+                    <p>
+
+                        <strong>Estado:</strong>
+
+                        <span class="status active">
+
+                            Activo
+
+                        </span>
+
+                    </p>
+
+                    <hr>
+
+                    <h5>
+
+                        Parámetros Ambientales
+
+                    </h5>
+
+                    <table class="table table-sm">
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>PM2.5</td>
+
+                                <td id="pm25">
+
+                                    18 µg/m³
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>PM10</td>
+
+                                <td id="pm10">
+
+                                    30 µg/m³
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>CO</td>
+
+                                <td id="co">
+
+                                    0.8 ppm
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>NO₂</td>
+
+                                <td id="no2">
+
+                                    15 ppb
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>O₃</td>
+
+                                <td id="o3">
+
+                                    12 ppb
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Temperatura</td>
+
+                                <td id="temp">
+
+                                    27 °C
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Humedad</td>
+
+                                <td id="humidity">
+
+                                    78 %
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <hr>
+
+                    <p>
+
+                        <strong>Última actualización</strong>
+
+                    </p>
+
+                    <p id="lastUpdate">
+
+                        09/07/2026 10:35 AM
+
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+
+        <!-- ===================================== -->
+        <!-- TABLA DE ESTACIONES -->
+        <!-- ===================================== -->
+
+        <section class="table-section">
+
+            <div class="section-title">
+
+                <h2>
+
+                    <i class="fa-solid fa-table"></i>
+
+                    Estaciones Registradas
+
+                </h2>
+
+            </div>
+
+            <table class="table table-hover table-striped">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Ciudad</th>
+
+                        <th>País</th>
+
+                        <th>PM2.5</th>
+
+                        <th>PM10</th>
+
+                        <th>Temperatura</th>
+
+                        <th>Estado</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>001</td>
+
+                        <td>Quito</td>
+
+                        <td>Ecuador</td>
+
+                        <td>18</td>
+
+                        <td>30</td>
+
+                        <td>27°C</td>
+
+                        <td><span class="badge bg-success">Activo</span></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>002</td>
+
+                        <td>Guayaquil</td>
+
+                        <td>Ecuador</td>
+
+                        <td>22</td>
+
+                        <td>34</td>
+
+                        <td>30°C</td>
+
+                        <td><span class="badge bg-success">Activo</span></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>003</td>
+
+                        <td>Bogotá</td>
+
+                        <td>Colombia</td>
+
+                        <td>15</td>
+
+                        <td>21</td>
+
+                        <td>18°C</td>
+
+                        <td><span class="badge bg-success">Activo</span></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>004</td>
+
+                        <td>Lima</td>
+
+                        <td>Perú</td>
+
+                        <td>29</td>
+
+                        <td>38</td>
+
+                        <td>21°C</td>
+
+                        <td><span class="badge bg-warning">Alerta</span></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>005</td>
+
+                        <td>Santiago</td>
+
+                        <td>Chile</td>
+
+                        <td>12</td>
+
+                        <td>20</td>
+
+                        <td>17°C</td>
+
+                        <td><span class="badge bg-success">Activo</span></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>006</td>
+
+                        <td>Buenos Aires</td>
+
+                        <td>Argentina</td>
+
+                        <td>19</td>
+
+                        <td>28</td>
+
+                        <td>22°C</td>
+
+                        <td><span class="badge bg-success">Activo</span></td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>007</td>
+
+                        <td>São Paulo</td>
+
+                        <td>Brasil</td>
+
+                        <td>34</td>
+
+                        <td>42</td>
+
+                        <td>29°C</td>
+
+                        <td><span class="badge bg-danger">Crítico</span></td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+        <!-- ===================================== -->
+        <!-- GRÁFICOS Y RESUMEN -->
+        <!-- ===================================== -->
+
+        <section class="charts-section">
+
+            <div class="chart-card">
+
+                <div class="section-title">
+
+                    <h2>
+
+                        <i class="fa-solid fa-chart-column"></i>
+
+                        Calidad del Aire por Ciudad
+
+                    </h2>
+
+                </div>
+
+                <canvas id="airChart"></canvas>
+
+            </div>
+
+            <div class="chart-card">
+
+                <div class="section-title">
+
+                    <h2>
+
+                        <i class="fa-solid fa-cloud"></i>
+
+                        Resumen General
+
+                    </h2>
+
+                </div>
+
+                <div class="summary">
+
+                    <div class="summary-item">
+
+                        <h3>PM2.5 Promedio</h3>
+
+                        <span>22 µg/m³</span>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <h3>Temperatura</h3>
+
+                        <span>24 °C</span>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <h3>Humedad</h3>
+
+                        <span>71 %</span>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <h3>Estaciones Activas</h3>
+
+                        <span>25</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ===================================== -->
+        <!-- LIBRERÍAS -->
+        <!-- ===================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const map = L.map('map').setView([10, -20], 2);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+
+    attribution:'© OpenStreetMap'
+
+}).addTo(map);
+
+
+
+const stations=[
+
+["Quito","Ecuador",-0.18,-78.47,18,30,27,78],
+
+["Guayaquil","Ecuador",-2.17,-79.90,22,34,30,80],
+
+["Bogotá","Colombia",4.71,-74.07,15,22,18,70],
+
+["Lima","Perú",-12.04,-77.03,25,39,22,75],
+
+["Santiago","Chile",-33.45,-70.66,12,20,18,69],
+
+["Buenos Aires","Argentina",-34.60,-58.38,19,28,20,72],
+
+["São Paulo","Brasil",-23.55,-46.63,35,48,28,82],
+
+["Ciudad de México","México",19.43,-99.13,29,40,24,60],
+
+["Madrid","España",40.41,-3.70,17,25,29,40],
+
+["París","Francia",48.85,2.35,14,21,22,61],
+
+["Londres","Reino Unido",51.50,-0.12,13,19,17,76],
+
+["Nueva York","USA",40.71,-74.00,16,24,20,68],
+
+["Los Ángeles","USA",34.05,-118.24,28,39,26,55],
+
+["Toronto","Canadá",43.65,-79.38,12,19,18,63],
+
+["Tokio","Japón",35.68,139.69,18,25,26,73],
+
+["Seúl","Corea",37.56,126.97,24,33,25,70],
+
+["Pekín","China",39.90,116.40,48,66,31,65],
+
+["Nueva Delhi","India",28.61,77.20,65,84,34,58],
+
+["Sídney","Australia",-33.86,151.20,9,15,20,60],
+
+["Ciudad del Cabo","Sudáfrica",-33.92,18.42,11,18,21,63]
+
+];
+
+
+
+stations.forEach(s=>{
+
+let marker=L.marker([s[2],s[3]]).addTo(map);
+
+marker.bindPopup(
+
+"<b>"+s[0]+"</b><br>"+
+
+s[1]+"<br><br>"+
+
+"PM2.5: "+s[4]+" µg/m³<br>"+
+
+"PM10: "+s[5]+" µg/m³<br>"+
+
+"Temperatura: "+s[6]+" °C<br>"+
+
+"Humedad: "+s[7]+" %"
+
+);
+
+marker.on('click',function(){
+
+document.getElementById("stationName").innerHTML=s[0]+" - "+s[1];
+
+document.getElementById("pm25").innerHTML=s[4]+" µg/m³";
+
+document.getElementById("pm10").innerHTML=s[5]+" µg/m³";
+
+document.getElementById("temp").innerHTML=s[6]+" °C";
+
+document.getElementById("humidity").innerHTML=s[7]+" %";
+
+document.getElementById("lastUpdate").innerHTML=new Date().toLocaleString();
+
+});
+
+});
+
+
+
+const ctx=document.getElementById("airChart");
+
+new Chart(ctx,{
+
+type:'bar',
+
+data:{
+
+labels:["Quito","Bogotá","Lima","São Paulo","Madrid","Tokio"],
+
+datasets:[{
+
+label:"PM2.5",
+
+data:[18,15,25,35,17,18],
+
+borderWidth:1
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{display:true}
+
+}
+
+}
+
+});
+
+</script>
+<script>
+
+/* ==========================================
+   FECHA Y HORA EN TIEMPO REAL
+========================================== */
+
+function actualizarHora(){
+
+    const opciones={
+        weekday:'long',
+        year:'numeric',
+        month:'long',
+        day:'numeric',
+        hour:'2-digit',
+        minute:'2-digit',
+        second:'2-digit'
+    };
+
+    const ahora=new Date();
+
+    document.getElementById("lastUpdate").innerHTML=
+    ahora.toLocaleDateString("es-EC",opciones);
+
+}
+
+setInterval(actualizarHora,1000);
+
+actualizarHora();
+
+
+
+/* ==========================================
+   DATOS ADICIONALES DE ESTACIONES
+========================================== */
+
+const extraStations=[
+
+["Roma","Italia",41.90,12.49,20,31,27,65],
+
+["Berlín","Alemania",52.52,13.40,12,18,19,70],
+
+["Lisboa","Portugal",38.72,-9.13,16,24,28,61],
+
+["Ámsterdam","Países Bajos",52.36,4.90,13,20,18,77],
+
+["Moscú","Rusia",55.75,37.61,28,41,15,82],
+
+["Dubái","EAU",25.20,55.27,38,49,40,35],
+
+["El Cairo","Egipto",30.04,31.23,42,61,36,44],
+
+["Nairobi","Kenia",-1.29,36.82,18,29,24,63],
+
+["Bangkok","Tailandia",13.75,100.50,36,48,33,75],
+
+["Singapur","Singapur",1.35,103.82,19,30,31,83]
+
+];
+
+extraStations.forEach(function(s){
+
+let marker=L.marker([s[2],s[3]]).addTo(map);
+
+marker.bindPopup(
+
+"<b>"+s[0]+"</b><br>"+
+
+s[1]+"<br>"+
+
+"PM2.5: "+s[4]+" µg/m³"
+
+);
+
+marker.on('click',function(){
+
+document.getElementById("stationName").innerHTML=s[0]+" - "+s[1];
+
+document.getElementById("pm25").innerHTML=s[4]+" µg/m³";
+
+document.getElementById("pm10").innerHTML=s[5]+" µg/m³";
+
+document.getElementById("temp").innerHTML=s[6]+" °C";
+
+document.getElementById("humidity").innerHTML=s[7]+" %";
+
+});
+
+});
+
+
+
+/* ==========================================
+   CONTADOR AUTOMÁTICO
+========================================== */
+
+let contador=25;
+
+setInterval(function(){
+
+contador++;
+
+if(contador>35){
+
+contador=25;
+
+}
+
+document.getElementById("stations").innerHTML=contador;
+
+},4000);
+
+</script>
+
+<!-- ===================================== -->
+<!-- PIE DE PÁGINA -->
+<!-- ===================================== -->
+
+<footer class="footer">
+
+    <div>
+
+        <h5>OpenAQ Dashboard</h5>
+
+        <p>
+
+            Proyecto Académico
+
+            Gestión de Dispositivos IoT
+
+            • Universidad Técnica Estatal de Quevedo
+
+        </p>
+
+    </div>
+
+    <div>
+
+        <p>
+
+            Desarrollado con
+
+            Bootstrap 5 |
+
+            Leaflet |
+
+            Chart.js |
+
+            HTML5 |
+
+            CSS3 |
+
+            JavaScript
+
+        </p>
+
+    </div>
+
+</footer>
+
+</main>
+
+</div>
+
+</body>
+
+</html>
